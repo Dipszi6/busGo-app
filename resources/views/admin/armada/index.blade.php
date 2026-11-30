@@ -30,6 +30,7 @@
                         <select name="kelas" class="w-full rounded-xl border border-[#174E3F]/20 px-3 py-2.5 text-sm">
                             <option value="Executive">Executive</option>
                             <option value="Sleeper">Sleeper</option>
+                            <option value="First Class">First Class</option>
                         </select>
                     </div>
                     <div>

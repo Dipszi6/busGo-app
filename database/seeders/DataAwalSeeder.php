@@ -35,6 +35,14 @@ class DataAwalSeeder extends Seeder
             'deskripsi' => 'Istirahat lebih nyaman di perjalanan.',
         ]);
 
+        $firstClass = Bus::updateOrCreate(['nama' => 'Nusantara First Class'], [
+            'kelas'     => 'First Class',
+            'denah'     => '1-1',
+            'kapasitas' => 12,
+            'fasilitas' => ['AC', 'WiFi Gratis', 'Private Suite', 'Meal & Snack', 'USB Charger'],
+            'deskripsi' => 'Pengalaman perjalanan premium dengan kabin eksklusif.',
+        ]);
+
         $rute = Rute::firstOrCreate(
             ['terminal_asal_id' => $pulogebang->id, 'terminal_tujuan_id' => $giwangan->id],
             ['durasi_menit' => 480],
@@ -48,6 +56,11 @@ class DataAwalSeeder extends Seeder
         Jadwal::firstOrCreate(
             ['rute_id' => $rute->id, 'bus_id' => $sleeper->id, 'jam_berangkat' => '20:00:00'],
             ['harga' => 320000],
+        );
+
+        Jadwal::firstOrCreate(
+            ['rute_id' => $rute->id, 'bus_id' => $firstClass->id, 'jam_berangkat' => '19:00:00'],
+            ['harga' => 450000],
         );
     }
 }

@@ -20,7 +20,7 @@ class ArmadaController extends Controller
     {
         $data = $request->validate([
             'nama'      => ['required', 'string', 'max:100', 'unique:bus,nama'],
-            'kelas'     => ['required', 'in:Executive,Sleeper'],
+            'kelas'     => ['required', 'in:Executive,Sleeper,First Class'],
             'denah'     => ['required', 'in:2-2,1-1'],
             'kapasitas' => ['required', 'integer', 'min:10', 'max:60'],
             'fasilitas' => ['nullable', 'array'],
@@ -37,7 +37,7 @@ class ArmadaController extends Controller
     {
         $data = $request->validate([
             'nama'      => ['required', 'string', 'max:100', 'unique:bus,nama,' . $bus->id],
-            'kelas'     => ['required', 'in:Executive,Sleeper'],
+            'kelas'     => ['required', 'in:Executive,Sleeper,First Class'],
             'denah'     => ['required', 'in:2-2,1-1'],
             'kapasitas' => ['required', 'integer', 'min:10', 'max:60'],
             'fasilitas' => ['nullable', 'array'],

@@ -12,10 +12,8 @@
 
             <div class="mt-5 grid gap-4 md:grid-cols-3">
                 @foreach ($armada as $item)
-                    <x-landing.fleet-card
-                        :nama="$item['nama']"
-                        :deskripsi="$item['deskripsi']"
-                        :warna="$item['warna']" />
+                    <x-landing.fleet-card :nama="$item['nama']" :deskripsi="$item['deskripsi']" :warna="$item['warna']" :label="$item['label']"
+                        :fasilitas="$item['fasilitas']" :url="$item['url']" />
                 @endforeach
             </div>
         </section>

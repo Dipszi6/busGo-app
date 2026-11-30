@@ -6,9 +6,9 @@
     $urutDipilih = $filter['urut'] ?? null;
 
     $opsiWaktu = [
-        'pagi'  => 'Pagi (06.00 - 11.00)',
+        'pagi' => 'Pagi (06.00 - 11.00)',
         'siang' => 'Siang (11.00 - 15.00)',
-        'sore'  => 'Sore (15.00 - 18.00)',
+        'sore' => 'Sore (15.00 - 18.00)',
         'malam' => 'Malam (18.00 - 06.00)',
     ];
 @endphp
@@ -38,11 +38,11 @@
         <div class="mt-4 border-t border-[#174E3F]/10 pt-4">
             <h3 class="text-sm font-bold text-[#253C34]">Kelas Bus</h3>
             <div class="mt-3 space-y-2 text-sm text-[#52645C]">
-                @foreach (['Executive', 'Sleeper'] as $kelas)
-                    <label class="flex items-center gap-2 cursor-pointer select-none">
-                        <input type="checkbox" name="kelas[]" value="{{ $kelas }}" @checked(in_array($kelas, $kelasDipilih))
-                            class="rounded border-[#174E3F]/40 text-[#174E3F] focus:ring-[#174E3F]">
-                        {{ $kelas }}
+                @foreach (['Executive', 'Sleeper', 'First Class'] as $kelas)
+                    <label class="flex items-center gap-2 text-xs text-[#253C34] cursor-pointer">
+                        <input type="checkbox" name="kelas[]" value="{{ $kelas }}" @checked(in_array($kelas, $filter['kelas'] ?? []))
+                            class="rounded border-[#1B4D3E]/30 text-[#1B4D3E] focus:ring-[#1B4D3E]">
+                        <span>{{ $kelas }}</span>
                     </label>
                 @endforeach
             </div>

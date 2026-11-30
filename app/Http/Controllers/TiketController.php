@@ -22,7 +22,7 @@ class TiketController extends Controller
             'waktu'     => ['nullable', 'array'],
             'waktu.*'   => ['in:pagi,siang,sore,malam'],
             'kelas'     => ['nullable', 'array'],
-            'kelas.*'   => ['in:Executive,Sleeper'],
+            'kelas.*'   => ['in:Executive,Sleeper,First Class'],
             'urut'      => ['nullable', 'in:termurah,termahal'],
         ], [
             'asal.required'          => 'Kota asal wajib dipilih.',

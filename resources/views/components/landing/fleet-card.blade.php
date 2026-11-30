@@ -1,4 +1,4 @@
-@props(['nama', 'deskripsi', 'warna' => 'hijau', 'label' => null, 'url' => '#'])
+@props(['nama', 'deskripsi', 'warna' => 'hijau', 'label' => null, 'fasilitas' => [], 'url' => '#'])
 
 @php
     $bg = $warna === 'oranye' ? 'bg-[#F6E1D8]' : 'bg-[#DCE8E0]';
@@ -31,6 +31,16 @@
 
             <h3 class="text-xl font-bold tracking-tight text-gray-900">{{ $nama }}</h3>
             <p class="mt-2 text-sm leading-relaxed text-[#1B4D3E]/70">{{ $deskripsi }}</p>
+
+            @if (!empty($fasilitas))
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                    @foreach ($fasilitas as $item)
+                        <span class="rounded-md bg-[#F7F2E8] px-2.5 py-1 text-[11px] font-medium text-[#1B4D3E]">
+                            {{ $item }}
+                        </span>
+                    @endforeach
+                </div>
+            @endif
         </div>
 
         <a href="{{ $url }}"
