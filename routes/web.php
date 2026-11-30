@@ -13,6 +13,8 @@ use App\Http\Controllers\Admin\OperasionalController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [LandingController::class, 'index'])->name('home');
+Route::get('/tentang-kami', [LandingController::class, 'tentang'])->name('tentang');
+Route::get('/rute-jadwal', [LandingController::class, 'ruteJadwal'])->name('rute.jadwal');
 
 Route::get('/tiket', [TiketController::class, 'cari'])->name('tiket.cari');
 Route::get('/tiket/{id}', [TiketController::class, 'detail'])

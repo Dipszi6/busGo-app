@@ -53,4 +53,29 @@ class LandingController extends Controller
             'kota'   => Kota::orderBy('nama')->pluck('nama'),
         ]);
     }
+
+    public function tentang(): View
+    {
+        $statistik = [
+            'kota'   => Kota::count(),
+            'rute'   => \App\Models\Rute::count(),
+            'armada' => Bus::count(),
+        ];
+
+        return view('tentang', compact('statistik'));
+    }
+
+    public function ruteJadwal(): View
+    {
+        $jadwal = Jadwal::with([
+            'bus',
+            'rute.terminalAsal.kota',
+            'rute.terminalTujuan.kota',
+        ])
+            ->where('aktif', true)
+            ->orderBy('jam_berangkat')
+            ->get();
+
+        return view('rute-jadwal', compact('jadwal'));
+    }
 }
